@@ -9,10 +9,30 @@ import { starlightThemeObsidianConfigSchema } from 'starlight-theme-obsidian/con
 import starlightThemeObsidian from "starlight-theme-obsidian";
 import { remarkObsidianLinks } from './src/plugins/remark-obsidian-links.mjs';
 
+const networksPath = '/ai速成/计算机网络';
+const movedNetworkNotes = [
+	'00-学习路线',
+	'01-引言与分层',
+	'02-物理层',
+	'03-数据链路层',
+	'04-mac与局域网',
+	'05-网络层与ip地址',
+	'06-路由与网络互联',
+	'07-传输层',
+	'08-应用层',
+	'09-公式与考点速查',
+	'10-原题与原创练习',
+	'11-题目解析',
+];
+
 // https://astro.build/config
 export default defineConfig({
 	site: "https://notes.yiyuemeow.com",
 	output: "static",
+	redirects: Object.fromEntries(movedNetworkNotes.map((slug) => [
+		`${networksPath}/复习资料/${slug}`,
+		`${networksPath}/${slug}/`,
+	])),
 	markdown: {
 		processor: unified({
 			remarkPlugins: [remarkObsidianLinks, remarkMath],
