@@ -4,7 +4,7 @@ description: 按课程整理的 AI 生成复习资料。
 lastUpdated: 2026-12-23
 sidebar: 
   label: 概览
-  order: 1
+  order: -1
 ---
 都是 AI 通过一手学习资料生成的复习资料，用来背书还是很方便的
 
